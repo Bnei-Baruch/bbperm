@@ -47,7 +47,7 @@ class PermissionConfigForm extends FormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state, $id = NULL) {
     $record = NULL;
-    
+
     // If editing, load existing record
     if ($id) {
       $record = $this->database->select('bbperm_permission_config', 'bpc')
@@ -145,8 +145,8 @@ class PermissionConfigForm extends FormBase {
       ->condition('name', $name)
       ->execute()
       ->fetchField();
-    
-    return (bool) $exists;
+
+    return (bool)$exists;
   }
 
   /**
@@ -173,17 +173,16 @@ class PermissionConfigForm extends FormBase {
         ->fields($fields)
         ->condition('id', $id)
         ->execute();
-      
+
       $this->messenger()->addMessage($this->t('Permission updated successfully.'));
-    }
-    else {
+    } else {
       // Insert new record
       $fields['created'] = $time;
-      
+
       $this->database->insert('bbperm_permission_config')
         ->fields($fields)
         ->execute();
-      
+
       $this->messenger()->addMessage($this->t('Permission created successfully.'));
     }
 

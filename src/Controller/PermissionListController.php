@@ -50,7 +50,7 @@ class PermissionListController extends ControllerBase {
     ];
 
     $rows = [];
-    
+
     $results = $this->database->select('bbperm_permission_config', 'bpc')
       ->fields('bpc')
       ->orderBy('category')

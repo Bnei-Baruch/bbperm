@@ -62,7 +62,7 @@ class PermissionDeleteForm extends ConfirmFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state, $id = NULL) {
     $this->id = $id;
-    
+
     $this->record = $this->database->select('bbperm_permission_config', 'bpc')
       ->fields('bpc')
       ->condition('id', $id)
