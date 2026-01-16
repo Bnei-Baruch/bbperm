@@ -1,0 +1,4 @@
+services:
+  bbperm.dynamic_permissions:
+    class: Drupal\bbperm\DatabaseDynamicPermissions
+    arguments: ['@database']

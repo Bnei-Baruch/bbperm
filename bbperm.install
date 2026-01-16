@@ -1,0 +1,108 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for bbperm module
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function bbperm_schema() {
+	$schema['bbperm_permission_config'] = [
+		'description' => 'Stores BB custom permissions configurations',
+		'fields' => [
+			'id' => [
+				'type' => 'serial',
+				'not null' => TRUE,
+				'description' => 'Primary Key: Unique permission ID.',
+			],
+			'name' => [
+				'type' => 'varchar',
+				'length' => 255,
+				'not null' => TRUE,
+				'default' => '',
+				'description' => 'Machine name of the permission.',
+			],
+			'title' => [
+				'type' => 'varchar',
+				'length' => 255,
+				'not null' => TRUE,
+				'default' => '',
+				'description' => 'Human-readable name of the permission.',
+			],
+			'description' => [
+				'type' => 'text',
+				'size' => 'normal',
+				'not null' => TRUE,
+				'default' => '',
+				'description' => 'Description of what the permission allows.',
+			],
+			'restricted' => [
+				'type' => 'int',
+				'size' => 'tiny',
+				'not null' => TRUE,
+				'default' => 0,
+				'description' => 'Whether this is a restriced/dangerous permission (1 = yes, 0 = no)',
+			],
+			'status' => [
+				'type' => 'int',
+				'size' => 'tiny',
+				'not null' => TRUE,
+				'default' => 1,
+				'description' => 'Whether this permission is active (1 = active, 0 = incative).',
+			],
+			'weight' => [
+				'type' => 'int',
+				'not null' => TRUE,
+				'default' => 0,
+				'description' => 'Weight for sorting permissions.',
+			],
+			'category' => [
+				'type' => 'varchar',
+				'length' => 128,
+				'not null' => TRUE,
+				'default' => '',
+				'description' => 'Category grouping for permissions.',
+			],
+			'created' => [
+				'type' => 'int',
+				'not null' => TRUE,
+				'default' => 0,
+				'description' => 'Unix timestamp when the permission was created.',
+			],
+			'changed' => [
+				'type' => 'int',
+				'not null' => TRUE,
+				'default' => 0,
+				'description' => 'Unix timestamp when the permission was last modified.',
+			],
+		],
+		'primary key' => ['id'],
+		'unique keys' => [
+			'name' => ['name'],
+		],
+		'indexes' => [
+			'status' => ['status'],
+			'category' => ['category'],
+			'weight' => ['weight'],
+		],
+	];
+
+	return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function bbperm_install() {
+	\Drupal::messenger()->addMessage('Dynamic permission module installed successfully.');
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function bbperm_uninstall() {
+	// Cleanup is authomatic - Drupal removes the table
+	\Drupal::messenger()->addMessage('Dynamic permission module uninstalled. Custom permission table was removed.');
+}

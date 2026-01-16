@@ -1,0 +1,33 @@
+bbperm.permission_list:
+  path: '/admin/config/people/bbperm'
+  defaults:
+    _controller: '\Drupal\bbperm\Controller\PermissionListController::listPermissions'
+    _title: 'Custom Permissions'
+  requirements:
+    _permission: 'administer permissions'
+
+bbperm.permission_add:
+  path: '/admin/config/people/bbperm/add'
+  defaults:
+    _form: '\Drupal\bbperm\Form\PermissionConfigForm'
+    _title: 'Add Permission'
+  requirements:
+    _permission: 'administer permissions'
+
+bbperm.permission_edit:
+  path: '/admin/config/people/bbperm/{id}/edit'
+  defaults:
+    _form: '\Drupal\bbperm\Form\PermissionConfigForm'
+    _title: 'Edit Permission'
+  requirements:
+    _permission: 'administer permissions'
+    id: \d+
+
+bbperm.permission_delete:
+  path: '/admin/config/people/bbperm/{id}/delete'
+  defaults:
+    _form: '\Drupal\bbperm\Form\PermissionDeleteForm'
+    _title: 'Delete Permission'
+  requirements:
+    _permission: 'administer permissions'
+    id: \d+
